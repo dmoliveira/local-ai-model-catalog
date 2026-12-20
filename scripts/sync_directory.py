@@ -19,7 +19,7 @@ def directories(models):
     for model in models:
         groups.setdefault(model["category"], []).append(model)
 
-    readme = ["| | Category | Models |", "| :---: | :--- | :--- |"]
+    readme = ["| Category | Models |", "| :---: | :--- |"]
     page = []
     for category, entries in groups.items():
         art = category.lower().replace(" ", "-")
@@ -33,8 +33,9 @@ def directories(models):
             else:
                 sources.append(f"{name} (needs source)")
         readme.append(
-            f'| <img alt="" src="docs/assets/{art}.png" width="34"> '
-            f'| [{category}]({SITE}?category={quote(category)}#catalog) | {" · ".join(links)} |'
+            f'| <a href="{SITE}?category={quote(category)}#catalog">'
+            f'<img alt="" src="docs/assets/{art}.png" width="34"><br>{escape(category)}</a> '
+            f'| {" · ".join(links)} |'
         )
         page.append(f'          <p><strong>{escape(category)}</strong>{" · ".join(sources)}</p>')
     return "\n".join(readme), "\n".join(page), len(groups)
