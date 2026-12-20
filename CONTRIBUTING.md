@@ -15,6 +15,8 @@ Catalog corrections and carefully sourced additions are welcome.
 
 Edit `docs/catalog.json`. Keep `id` stable: it is the public link to the model. `featured` sets the opening cards; the remaining entries follow catalog order. For a new category, add a transparent square PNG and a matching symbol in `docs/assets/icons.svg`. Both use the lowercase category name with spaces replaced by hyphens.
 
+`hardware.presets` maps each chip to a sorted list of unified memory options in GB. Use Apple’s technical specifications for the [Mac mini](https://www.apple.com/mac-mini/specs/), [MacBook Pro](https://www.apple.com/macbook-pro/specs/), [MacBook Air](https://www.apple.com/macbook-air/specs/), [Mac Studio](https://www.apple.com/mac-studio/specs/) or the relevant archived model. `macSizeGb` is the download estimate used for comparisons. Keep `fit64gb` specific to the M5 Pro / 64 GB reference configuration.
+
 Refresh the generated links in the README and the static HTML directory, then validate them:
 
 ```bash

@@ -3,6 +3,9 @@ const grid = $("#model-grid");
 const dialog = $("dialog");
 const search = $("#search-input");
 const statusFilter = $("#status-filter");
+const sizeFilter = $("#size-filter");
+const chip = $("#chip");
+const ram = $("#ram");
 const savedFilter = $("#saved-filter");
 const order = $("#order");
 const categories = $("#category-filter");
@@ -14,6 +17,7 @@ const saved = new Set((readPreference("saved") || "").split(",").filter(Boolean)
 let models = [];
 let category = "";
 let savedOnly = false;
+let hardware;
 
 // Private browsing can disable storage. Controls still work for this tab.
 function readPreference(key) {
@@ -30,8 +34,95 @@ function element(tag, text) {
   return node;
 }
 
-function slug(category) {
-  return category.toLowerCase().replaceAll(" ", "-");
+function slug(name) {
+  return name.toLowerCase().replaceAll(" ", "-");
+}
+
+function isReferenceMac() {
+  return chip.value === slug(hardware.defaultChip) && Number(ram.value) === hardware.defaultRamGb;
+}
+
+function setRamOptions(requested) {
+  const sizes = hardware.presets[chip.selectedOptions[0].text];
+  ram.replaceChildren(...sizes.map(gb => new Option(`${gb} GB`, gb)));
+  // Prefer the previous capacity when possible, otherwise step down to a supported size.
+  ram.value = sizes.filter(gb => gb <= requested).pop() ?? sizes[0];
+}
+
+function showProfile() {
+  $("#chip-label").textContent = chip.selectedOptions[0].text;
+  $("#ram-label").textContent = ram.selectedOptions[0].text;
+  sizeFilter.title = `Compare downloads with ${ram.value} GB of unified memory`;
+}
+
+function setupHardware(config) {
+  hardware = config;
+  const chips = Object.keys(hardware.presets);
+  chip.replaceChildren(...chips.map(name => new Option(name, slug(name))));
+  const requested = params.get("chip") || readPreference("chip");
+  chip.value = chips.map(slug).includes(requested) ? requested : slug(hardware.defaultChip);
+  const capacity = params.get("ram") || (!params.has("chip") && readPreference("ram"));
+  setRamOptions(Number(capacity) > 0 ? Number(capacity) : hardware.defaultRamGb);
+  chip.disabled = ram.disabled = false;
+  showProfile();
+  chip.onchange = ram.onchange = event => {
+    if (event.target === chip) setRamOptions(Number(ram.value));
+    store("chip", chip.value);
+    store("ram", ram.value);
+    showProfile();
+    render();
+  };
+}
+
+function profileParams() {
+  const query = new URLSearchParams();
+  // Keep a shared reference profile explicit even if the recipient saved a different Mac.
+  if (!isReferenceMac() || params.has("chip") || params.has("ram")) {
+    query.set("chip", chip.value);
+    query.set("ram", ram.value);
+  }
+  return query;
+}
+
+function withinLimit(model) {
+  if (!sizeFilter.value) return true;
+  if (model.macSizeGb == null) return false;
+  if (sizeFilter.value === "over") return model.macSizeGb > Number(ram.value);
+  return model.macSizeGb <= Number(ram.value) * Number(sizeFilter.value) / 100;
+}
+
+// This compares two published sizes, not a prediction of runtime or peak working set.
+function compareSize(root, model) {
+  const row = $(".comparison", root);
+  row.title = "Download size compared with total unified memory, not measured RAM usage.";
+  if (model.macSizeGb == null) {
+    row.textContent = "No size comparison available";
+    return;
+  }
+  const percent = 100 * model.macSizeGb / Number(ram.value);
+  const bar = element("span", "");
+  bar.className = "scale";
+  bar.setAttribute("aria-hidden", "true");
+  bar.style.setProperty("--share", `${Math.min(100, percent)}%`);
+  row.dataset.level = percent > 100 ? "over" : percent >= 75 ? "close" : "normal";
+  const label = percent < 1 ? "<1" : Number(percent.toFixed(1));
+  row.replaceChildren(bar, `${label}% of ${ram.value} GB RAM`);
+}
+
+function memoryNotes(model) {
+  $("#profile").textContent = `${chip.selectedOptions[0].text} · ${ram.value} GB unified memory`;
+  compareSize(dialog, model);
+  $(".reference").open = false;
+  $(".reference").hidden = isReferenceMac();
+  $(".reference-note").textContent = model.fit64gb;
+  let note = model.fit64gb;
+  if (!isReferenceMac()) {
+    if (model.macSizeGb == null) note = model.macSizeNote + ".";
+    else if (model.macSizeGb >= Number(ram.value)) note = "The download alone matches or exceeds your RAM capacity. Look for a smaller variant.";
+    else if (model.macSizeGb >= Number(ram.value) * .75) note = "The download is close to your RAM capacity. Allow extra space for macOS, context, and buffers.";
+    else note = "Check the runtime’s memory requirements, especially for long contexts and media generation.";
+  }
+  $(".fit").textContent = `${note} Download size is not peak memory use.`;
 }
 
 function icon(name) {
@@ -95,6 +186,7 @@ function card(model) {
   link.href = `#${model.id}`;
   $(".format", node).textContent = model.macFormat || "No verified build";
   $(".size", node).textContent = model.macSizeGb ? `~${model.macSizeGb} GB` : "Unknown size";
+  compareSize(node, model);
   return node;
 }
 
@@ -127,7 +219,7 @@ function openLinkedModel() {
     ["License", model.license],
   ];
   $(".spec-table").replaceChildren(...specs.flatMap(([key, value]) => [element("dt", key), element("dd", value)]));
-  $(".fit").textContent = model.fit64gb;
+  memoryNotes(model);
   $(".notes").textContent = model.notes;
   const sources = $(".sources");
   sources.replaceChildren();
@@ -151,12 +243,13 @@ dialog.onclose = () => {
   }
 };
 $("#copy").onclick = async () => {
-  const link = location.origin + location.pathname + location.hash;
+  const link = new URL(location.href);
+  link.search = profileParams();
   try {
-    await navigator.clipboard.writeText(link);
+    await navigator.clipboard.writeText(link.href);
     $("#copy span").textContent = "Copied!";
   } catch {
-    window.prompt("Copy model link", link);
+    window.prompt("Copy model link", link.href);
   }
 };
 
@@ -187,6 +280,7 @@ function render() {
   const visible = models.filter(model =>
     (!category || category === model.category) &&
     (!statusFilter.value || statusFilter.value === model.status) &&
+    withinLimit(model) &&
     (!savedOnly || saved.has(model.id)) &&
     terms.every(term => model.searchText.includes(term))
   );
@@ -195,10 +289,11 @@ function render() {
   for (const button of categories.children) {
     button.setAttribute("aria-pressed", button.dataset.category === category);
   }
-  const filters = new URLSearchParams();
+  const filters = profileParams();
   if (category) filters.set("category", category);
   if (search.value) filters.set("q", search.value);
   if (statusFilter.value) filters.set("status", statusFilter.value);
+  if (sizeFilter.value) filters.set("size", sizeFilter.value);
   if (order.value !== "featured") filters.set("sort", order.value);
   if (savedOnly) filters.set("saved", "1");
   const query = filters.size ? `?${filters}` : "";
@@ -226,6 +321,7 @@ function setView(view) {
 
 search.oninput = render;
 statusFilter.onchange = render;
+sizeFilter.onchange = render;
 order.onchange = render;
 savedFilter.onclick = () => {
   savedOnly = !savedOnly;
@@ -233,7 +329,7 @@ savedFilter.onclick = () => {
   render();
 };
 clear.onclick = () => {
-  category = search.value = statusFilter.value = "";
+  category = search.value = statusFilter.value = sizeFilter.value = "";
   savedOnly = false;
   showSavedCount();
   render();
@@ -276,9 +372,11 @@ async function loadCatalog() {
   $("#version").textContent = `v${catalog.catalogVersion}`;
   $("#version").href += `/tag/v${catalog.catalogVersion}`;
   $("#reviewed").textContent = `Reviewed ${catalog.lastReviewed}`;
+  setupHardware(catalog.hardware);
   makeCategories();
   search.value = params.get("q") || "";
   if (statuses.has(params.get("status"))) statusFilter.value = params.get("status");
+  if (Array.from(sizeFilter.options).some(o => o.value === params.get("size"))) sizeFilter.value = params.get("size");
   if (Array.from(order.options).some(o => o.value === params.get("sort"))) order.value = params.get("sort");
   for (const id of saved) {
     if (!models.some(m => m.id === id)) saved.delete(id);

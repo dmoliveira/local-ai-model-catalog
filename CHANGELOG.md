@@ -2,6 +2,13 @@
 
 Notable changes to the catalog and site are recorded here. Individual model licenses and revisions remain controlled by their upstream authors.
 
+## [0.3.0](releases/v0.3.0.md) - 2026-12-20
+
+- Replaced the vintage computer with a silver Mac mini in the landscape, logo, README and social preview.
+- Added 20 M-series chip profiles, selectable unified memory, and download-size filters relative to RAM. M5 Pro with 64 GB remains the reference.
+- Selected a GGUF build for Muse Glimmer and corrected the download estimates for Maya, IDOL and Mistral 5 Nano using current file sizes.
+- Added a linked **by DMZ** credit to the catalog and README.
+
 ## [0.2.0](releases/v0.2.0.md) - 2026-12-20
 
 - Added an illustrated mountain panorama, a pixel Mac logo, ten category icons, and light and dark previews for GitHub.

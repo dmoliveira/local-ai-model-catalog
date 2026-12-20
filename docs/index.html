@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mac AI Model Atlas | Local AI Models for Apple Silicon</title>
-    <meta name="description" content="Find local AI models for Apple Silicon Macs. Compare MLX and GGUF downloads, runtimes, licenses and 64 GB memory estimates for chat, image, video, audio and 3D.">
+    <meta name="description" content="Find local AI models for your Apple Silicon Mac. Select your M-series chip and RAM, compare MLX and GGUF download sizes, and check runtimes and licenses.">
+    <meta name="author" content="DMZ · Diego Marinho de Oliveira">
+    <link rel="author" href="https://dmoliveira.github.io/my-cv-public/cv/human/">
     <meta name="theme-color" content="#17153f">
     <link rel="canonical" href="https://dmoliveira.github.io/local-ai-model-catalog/">
     <link rel="icon" type="image/png" href="assets/mac.png">
@@ -14,12 +16,12 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mac AI Model Atlas">
     <meta property="og:title" content="Mac AI Model Atlas · Local AI Models for Apple Silicon">
-    <meta property="og:description" content="Compare local models by task, download size and runtime. Find MLX and GGUF variants and check memory estimates for a 64 GB Mac.">
+    <meta property="og:description" content="Choose your M-series chip and unified memory to compare MLX and GGUF downloads for your Mac. A field guide by DMZ.">
     <meta property="og:url" content="https://dmoliveira.github.io/local-ai-model-catalog/">
     <meta property="og:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/social.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Mac AI Model Atlas. A smiling retro computer watches the sunset over an alpine lake.">
+    <meta property="og:image:alt" content="Mac AI Model Atlas by DMZ. A silver Mac mini overlooking an alpine lake at sunset.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/social.jpg">
     <script type="application/ld+json">
@@ -27,6 +29,12 @@
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Mac AI Model Atlas",
+        "author": {
+          "@type": "Person",
+          "name": "Diego Marinho de Oliveira",
+          "alternateName": "DMZ",
+          "url": "https://dmoliveira.github.io/my-cv-public/cv/human/"
+        },
         "description": "Local AI models for Apple Silicon Macs, with MLX and GGUF variants, runtimes, licenses and memory estimates.",
         "url": "https://dmoliveira.github.io/local-ai-model-catalog/",
         "inLanguage": "en",
@@ -67,16 +75,31 @@
       <section class="hero" aria-labelledby="page-title">
         <picture>
           <source media="(max-width: 700px)" srcset="assets/atlas-mobile.webp">
-          <img src="assets/atlas-sunset.webp" fetchpriority="high" alt="Pixel art of a smiling vintage Mac on a mountainside at sunset.">
+          <img src="assets/atlas-sunset.webp" fetchpriority="high" alt="Pixel art of a silver Mac mini overlooking an alpine valley at sunset.">
         </picture>
         <div class="wrap hero-text">
-          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#glint"/></svg> Apple Silicon field guide</p>
+          <div class="hero-kicker">
+            <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#glint"/></svg> Apple Silicon field guide</p>
+            <a class="byline" href="https://dmoliveira.github.io/my-cv-public/cv/human/" rel="author" title="Diego Marinho de Oliveira · CV">by DMZ<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+          </div>
           <h1 id="page-title">Mac AI Model <span>Atlas</span></h1>
-          <p class="intro">Find local AI models for your Mac. Compare MLX and GGUF builds by task, download size, and runtime.</p>
+          <p class="intro">Choose your Mac’s chip and memory. Compare local AI models by download size, format, and runtime.</p>
           <div class="facts">
             <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg><b id="model-count">27</b> models</span>
             <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg><b id="category-count">10</b> categories</span>
-            <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>M5 Pro · 64 GB</span>
+            <div class="hardware" role="group" aria-label="Your Mac">
+              <label>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>
+                <span id="chip-label" aria-hidden="true">M5 Pro</span>
+                <svg class="icon arrow" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
+                <select id="chip" aria-label="Apple Silicon chip" disabled><option>M5 Pro</option></select>
+              </label>
+              <label>
+                <span id="ram-label" aria-hidden="true">64 GB</span>
+                <svg class="icon arrow" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
+                <select id="ram" aria-label="Unified memory (RAM)" disabled><option>64 GB</option></select>
+              </label>
+            </div>
           </div>
         </div>
       </section>
@@ -101,8 +124,19 @@
             </select>
             <svg class="icon arrow" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
           </label>
-          <button class="control" type="button" id="saved-filter" aria-pressed="false">
-            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bookmark"/></svg>Saved<span id="saved-count" hidden></span>
+          <label class="control select limit">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>
+            <select id="size-filter" aria-label="Download size relative to RAM">
+              <option value="">All sizes</option>
+              <option value="50">≤ 50% of RAM</option>
+              <option value="75">≤ 75% of RAM</option>
+              <option value="100">≤ 100% of RAM</option>
+              <option value="over">Over RAM size</option>
+            </select>
+            <svg class="icon arrow" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
+          </label>
+          <button class="control" type="button" id="saved-filter" aria-label="Saved" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bookmark"/></svg><span>Saved</span><span id="saved-count" hidden></span>
           </button>
         </div>
         <div class="categories" id="category-filter" role="group" aria-label="Filter by category"></div>
@@ -132,7 +166,7 @@
         <p class="load-error" role="alert" hidden>We couldn’t load the interactive catalog. <a href="./">Try again</a> or browse the directory below.</p>
         <div class="directory">
           <!-- directory:start -->
-          <p><strong>Language</strong><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit">Qwen4-35B-A3B</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4">Muse Glimmer 1.5</a> · <a href="https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp">Inkling 2 Mini</a> · <a href="https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB">Mistral 5 Nano</a> · Edgeo-145B Q3_K (needs source) · <a href="https://huggingface.co/VisualInference/Matilda-Quokka-1-40B-MLX-4bit">Matilda Quokka 1</a> · <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF">ZAYA 1.5</a> · <a href="https://huggingface.co/mlx-community/Mellum2.1-12B-A2.5B-Thinking-6bit">Mellum 2.1</a> · <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit">Ternary Bonsai 2.5</a></p>
+          <p><strong>Language</strong><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit">Qwen4-35B-A3B</a> · <a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF">Muse Glimmer 1.5</a> · <a href="https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp">Inkling 2 Mini</a> · <a href="https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB">Mistral 5 Nano</a> · Edgeo-145B Q3_K (needs source) · <a href="https://huggingface.co/VisualInference/Matilda-Quokka-1-40B-MLX-4bit">Matilda Quokka 1</a> · <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF">ZAYA 1.5</a> · <a href="https://huggingface.co/mlx-community/Mellum2.1-12B-A2.5B-Thinking-6bit">Mellum 2.1</a> · <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit">Ternary Bonsai 2.5</a></p>
           <p><strong>Decision</strong><a href="https://huggingface.co/MrKingLollipop/NVIDIA-Nemotron-3.5-Decision-8B-MLX-4bit">Nemotron 3.5 Decision</a> · <a href="https://huggingface.co/StrandsAgents/strands-decider-31B-gemma4-v2-2611">Strands Decider v2 31B</a></p>
           <p><strong>Vision</strong><a href="https://huggingface.co/VisualInference/Molmo3-8B-MLX-4bit">Molmo 3 8B</a></p>
           <p><strong>Image</strong><a href="https://huggingface.co/VisualInference/FLUX-3-Image-Klein-MLX-6bit">FLUX 3 Klein</a> · <a href="https://huggingface.co/mlx-community/Ming-Image-0.2-Design-Layer-8bit">Ming Image 0.2 Design Layer</a> · <a href="https://huggingface.co/Xylolabs/Unlimited-SVG-MLX-8bit">Unlimited-SVG</a> · <a href="https://huggingface.co/jlweights/Anima-Base-MLX-Serve">Anima</a></p>
@@ -169,7 +203,7 @@
             </article>
             <article>
               <h3>02 <span>Leave room for macOS</span></h3>
-              <p>Download size estimates storage. A 64 GB Mac also needs memory for the OS, your prompt, and any image or video buffers. Start with a short context or a small image.</p>
+              <p>Each bar compares download size with your selected RAM. It doesn’t measure peak memory use. For example, the 50% filter on a 64 GB Mac shows downloads up to 32 GB. Context, macOS, and media buffers also need space.</p>
             </article>
             <article>
               <h3>03 <span>Pick just the files you need</span></h3>
@@ -178,7 +212,7 @@
           </div>
           <details class="legend">
             <summary>What do the status labels mean?</summary>
-            <p>These are research estimates for an M5 Pro with 64 GB of unified memory. No models have been benchmarked locally.</p>
+            <p>The original notes use an M5 Pro with 64 GB of unified memory. <a href="#chip">Change your Mac</a> to compare sizes. The chip determines memory presets, not speed or compatibility. No models have been benchmarked locally.</p>
             <dl>
               <dt>Candidate</dt><dd>A promising variant to evaluate on a Mac.</dd>
               <dt>Source verified</dt><dd>The original checkpoint is available. Check the publisher’s setup instructions.</dd>
@@ -194,6 +228,7 @@
 
     <footer class="wrap">
       <a class="brand" href="./"><img src="assets/mac.png" width="28" height="28" alt="">Model Atlas</a>
+      <a href="https://dmoliveira.github.io/my-cv-public/cv/human/" rel="author">by DMZ</a>
       <a id="version" href="https://github.com/dmoliveira/local-ai-model-catalog/releases">Releases</a>
       <span id="reviewed"></span>
       <a href="catalog.json">Catalog JSON</a>
@@ -215,6 +250,7 @@
           <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg><span class="format"></span></span>
           <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span class="size"></span></span>
         </div>
+        <div class="comparison"></div>
         <div class="card-bottom">
           <span class="status"></span>
           <span class="open" aria-hidden="true">Details<svg class="icon"><use href="assets/icons.svg#arrow"/></svg></span>
@@ -239,8 +275,13 @@
         </div>
         <dl class="spec-table"></dl>
         <div class="memory">
-          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>64 GB memory estimate</h3>
+          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg><span id="profile"></span></h3>
+          <div class="comparison"></div>
           <p class="fit"></p>
+          <details class="reference">
+            <summary>M5 Pro · 64 GB reference notes</summary>
+            <p class="reference-note"></p>
+          </details>
         </div>
         <h3>Source &amp; download notes</h3>
         <p class="notes"></p>

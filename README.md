@@ -1,4 +1,4 @@
-[![Mac AI Model Atlas — a pixel-art Mac overlooking a mountain lake at sunset](docs/assets/banner.jpg)](https://dmoliveira.github.io/local-ai-model-catalog/)
+[![Mac AI Model Atlas by DMZ — a silver Mac mini overlooking a mountain lake at sunset](docs/assets/banner.jpg)](https://dmoliveira.github.io/local-ai-model-catalog/)
 
 <p align="center">
   <a href="https://github.com/dmoliveira/local-ai-model-catalog/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/dmoliveira/local-ai-model-catalog?style=flat-square&amp;labelColor=1b1a43&amp;color=6650ce"></a>
@@ -9,8 +9,9 @@
 <h1 align="center">Local AI models for Apple Silicon</h1>
 
 <p align="center">
-  <strong>Mac AI Model Atlas</strong> helps you pick a model for your Mac before you download it.<br>
-  Compare MLX and GGUF variants, file sizes, runtimes, and memory estimates for a 64 GB M5 Pro.
+  <strong>Mac AI Model Atlas</strong> <a href="https://dmoliveira.github.io/my-cv-public/cv/human/" title="Diego Marinho de Oliveira · CV">by DMZ ↗</a><br>
+  Choose your M-series chip and RAM to compare MLX and GGUF downloads.<br>
+  The default reference is a <strong>Mac mini with M5 Pro and 64 GB of unified memory</strong>.
 </p>
 
 <p align="center">
@@ -22,7 +23,7 @@
 <a href="https://dmoliveira.github.io/local-ai-model-catalog/#catalog">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/catalog-dark.png">
-    <img src="docs/assets/catalog-light.png" alt="Model Atlas search and filters above Qwen4, FLUX 3 Klein, and MiniMax Music 3, with download sizes and formats.">
+    <img src="docs/assets/catalog-light.png" alt="Qwen4, FLUX 3 Klein, and MiniMax Music 3 download sizes compared with 64 GB of unified memory.">
   </picture>
 </a>
 
@@ -45,11 +46,17 @@ Pick a category to filter the catalog. Open a model to see its files, license, r
 | <a href="https://dmoliveira.github.io/local-ai-model-catalog/?category=Time%20Series#catalog"><img alt="" src="docs/assets/time-series.png" width="34"><br>Time Series</a> | [Chronos 3 Large](https://dmoliveira.github.io/local-ai-model-catalog/#chronos-3-large) |
 <!-- directory:end -->
 
+## 💻 Compare with your Mac
+
+Choose a chip and memory size in the [catalog](https://dmoliveira.github.io/local-ai-model-catalog/). Your browser remembers the selection. Each bar compares the listed download with your Mac’s total RAM.
+
+Try the **≤ 50% of RAM** filter on an [M1 with 16 GB](https://dmoliveira.github.io/local-ai-model-catalog/?chip=m1&ram=16&size=50) or an [M5 Pro with 64 GB](https://dmoliveira.github.io/local-ai-model-catalog/?chip=m5-pro&ram=64&size=50). The same filter shows downloads up to 8 GB or 32 GB respectively. Entries without a size estimate appear under **All sizes**.
+
+Download size is a storage estimate. Actual memory use varies with the runtime, context length, and media buffers. The [field guide](https://dmoliveira.github.io/local-ai-model-catalog/#how-to-read) explains the reference notes and status labels.
+
 ## 📦 Which files should I download?
 
 For [EmbeddingGemma 2](https://dmoliveira.github.io/local-ai-model-catalog/#embeddinggemma-2), the [GGUF repository](https://huggingface.co/unsloth/embeddinggemma-2-GGUF/tree/main) contains several versions. The Q8_0 option uses **two files** totaling about **0.86 GB**: `embeddinggemma-2-Q8_0.gguf` and `mmproj-Q8_0.gguf`. Check that your runtime supports both the model and the projector.
-
-Download size measures storage. Your Mac also needs memory for macOS, context, and media buffers. The 64 GB estimates are research notes, not local benchmarks. The [field guide](https://dmoliveira.github.io/local-ai-model-catalog/#how-to-read) explains the status labels.
 
 ## 🛠️ Run the catalog locally
 

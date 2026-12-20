@@ -46,6 +46,15 @@ def main() -> None:
     if not catalog.get("lastReviewed"):
         fail("lastReviewed is required")
 
+    hardware = catalog.get("hardware", {})
+    presets = hardware.get("presets", {})
+    if hardware.get("defaultRamGb") not in presets.get(hardware.get("defaultChip"), []):
+        fail("the reference chip must support the default RAM preset")
+    for chip, sizes in presets.items():
+        if (not sizes or not all(type(size) is int and size > 0 for size in sizes)
+                or sizes != sorted(set(sizes))):
+            fail(f"{chip}: RAM presets must be positive, unique and ascending")
+
     models = catalog.get("models")
     if not isinstance(models, list) or not models:
         fail("models must be a non-empty array")
@@ -112,7 +121,7 @@ def main() -> None:
     print(
         f"Catalog v{catalog['catalogVersion']}: "
         f"{len(models)} models, {len({model['category'] for model in models})} categories; "
-        "structure and Pages inputs are valid."
+        f"{len(presets)} chip profiles; structure and Pages inputs are valid."
     )
 
 
