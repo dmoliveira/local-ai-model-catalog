@@ -3,94 +3,95 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f5ed">
-    <meta name="description" content="Explore a practical catalog of local AI models for Apple Silicon. Compare Mac-friendly quantizations, approximate model sizes, runtimes, licenses, and 64 GB unified-memory notes.">
-    <meta name="keywords" content="local AI models, Apple Silicon AI, Mac AI models, MLX models, GGUF, 64GB unified memory, model catalog">
-    <meta name="robots" content="index,follow">
+    <title>Mac AI Model Atlas | Local AI Models for Apple Silicon</title>
+    <meta name="description" content="Find local AI models for Apple Silicon Macs. Compare MLX and GGUF downloads, runtimes, licenses and 64 GB memory estimates for chat, image, video, audio and 3D.">
+    <meta name="theme-color" content="#17153f">
     <link rel="canonical" href="https://dmoliveira.github.io/local-ai-model-catalog/">
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" href="assets/mac.png">
+    <link rel="apple-touch-icon" href="assets/mac.png">
+    <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="site.css">
-    <title>Mac AI Model Atlas — Local AI Models for Apple Silicon</title>
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Mac AI Model Atlas">
-    <meta property="og:title" content="Mac AI Model Atlas — Local AI Models for Apple Silicon">
-    <meta property="og:description" content="Compare local AI models, Mac-friendly variants, runtimes, licenses, and 64 GB unified-memory fit.">
+    <meta property="og:title" content="Mac AI Model Atlas · Local AI Models for Apple Silicon">
+    <meta property="og:description" content="Compare local models by task, download size and runtime. Find MLX and GGUF variants and check memory estimates for a 64 GB Mac.">
     <meta property="og:url" content="https://dmoliveira.github.io/local-ai-model-catalog/">
-    <meta property="og:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/hero.svg">
+    <meta property="og:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/social.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Mac AI Model Atlas. A smiling retro computer watches the sunset over an alpine lake.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mac AI Model Atlas">
-    <meta name="twitter:description" content="A practical, searchable local AI model catalog for Apple Silicon.">
-    <meta name="twitter:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/hero.svg">
+    <meta name="twitter:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/social.jpg">
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Mac AI Model Atlas",
-        "description": "A searchable catalog of local AI models and Apple Silicon-friendly variants, with practical storage, runtime, license, and unified-memory notes.",
+        "description": "Local AI models for Apple Silicon Macs, with MLX and GGUF variants, runtimes, licenses and memory estimates.",
         "url": "https://dmoliveira.github.io/local-ai-model-catalog/",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": "Mac AI Model Atlas",
-          "url": "https://dmoliveira.github.io/local-ai-model-catalog/"
-        }
+        "inLanguage": "en",
+        "relatedLink": "https://github.com/dmoliveira/local-ai-model-catalog"
       }
     </script>
+    <script>
+      try {
+        if (localStorage.getItem("atlas.theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
+    <script src="site.js" defer></script>
   </head>
   <body>
-    <a class="skip-link" href="#catalog">Skip to the model catalog</a>
+    <a class="skip" href="#catalog">Skip to models</a>
     <header class="site-header">
-      <a class="wordmark" href="./" aria-label="Mac AI Model Atlas home">
-        <img class="brand-logo" src="assets/logo.svg" alt="">
-        <span>MODEL <strong>ATLAS</strong></span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#catalog">Explore models</a>
-        <a href="#how-to-read">How to read this</a>
-        <a href="https://github.com/dmoliveira/local-ai-model-catalog" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="wrap bar">
+        <a class="brand" href="./" aria-label="Mac AI Model Atlas home">
+          <img src="assets/mac.png" alt="" width="38" height="38">Model Atlas
+        </a>
+        <nav aria-label="Main">
+          <a href="#catalog">Catalog</a>
+          <a href="#how-to-read">Field guide</a>
+          <a href="https://github.com/dmoliveira/local-ai-model-catalog/releases">Releases<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+        </nav>
+        <div class="tools">
+          <button class="icon-button" id="theme" type="button" aria-label="Dark mode" title="Dark mode">
+            <svg class="icon" aria-hidden="true"><use class="moon" href="assets/icons.svg#moon"/><use class="sun" href="assets/icons.svg#sun"/></svg>
+          </button>
+          <a class="github" href="https://github.com/dmoliveira/local-ai-model-catalog" aria-label="View on GitHub">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg><span>GitHub</span>
+          </a>
+        </div>
+      </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> FIELD GUIDE · APPLE SILICON</p>
-          <h1 id="page-title">Your next local AI model, <em>mapped.</em></h1>
-          <p class="hero-intro">A practical, no-weights-hosted guide to choosing local AI for Apple Silicon—from quick chat models to image, audio, video, and 3D tools.</p>
-          <a class="primary-link" href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
-          <p class="hero-footnote">Research focus: M5 Pro · 64 GB unified memory</p>
-        </div>
-        <div class="hero-art-wrap">
-          <img class="hero-art" src="assets/hero.svg" alt="Mac AI Model Atlas: a map of model nodes orbiting a central Apple Silicon chip">
-          <span class="hero-index" aria-hidden="true">LOCAL / 001</span>
-        </div>
-      </section>
-
-      <section class="stats-band" aria-label="Catalog summary">
-        <div class="stat-item"><span class="stat-number" id="model-count">—</span><span class="stat-label">models mapped</span></div>
-        <div class="stat-item"><span class="stat-number" id="category-count">—</span><span class="stat-label">workload families</span></div>
-        <div class="stat-item"><span class="stat-number">64<span class="stat-unit"> GB</span></span><span class="stat-label">memory lens</span></div>
-        <p id="catalog-meta" class="catalog-meta">Loading catalog data…</p>
-      </section>
-
-      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">FIND YOUR FIT</p>
-            <h2 id="catalog-title">The model map</h2>
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/atlas-mobile.webp">
+          <img src="assets/atlas-sunset.webp" fetchpriority="high" alt="Pixel art of a smiling vintage Mac on a mountainside at sunset.">
+        </picture>
+        <div class="wrap hero-text">
+          <p class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#glint"/></svg> Apple Silicon field guide</p>
+          <h1 id="page-title">Mac AI Model <span>Atlas</span></h1>
+          <p class="intro">Find local AI models for your Mac. Compare MLX and GGUF builds by task, download size, and runtime.</p>
+          <div class="facts">
+            <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg><b id="model-count">27</b> models</span>
+            <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg><b id="category-count">10</b> categories</span>
+            <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>M5 Pro · 64 GB</span>
           </div>
-          <p class="section-note">Compare the recommended Mac-ready artifact, not just the headline parameter count.</p>
         </div>
+      </section>
 
-        <div class="catalog-controls">
-          <label class="search-box" for="search-input">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <span class="visually-hidden">Search models, tasks, runtimes, or repositories</span>
-            <input id="search-input" type="search" placeholder="Search models, tasks, runtimes…" autocomplete="off">
+      <section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">
+        <div class="controls" role="search" aria-label="Filter models" hidden>
+          <label class="control search">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
+            <input id="search-input" aria-label="Search models, tasks, or runtimes" type="search" placeholder="Search models, tasks, runtimes…" autocomplete="off" aria-keyshortcuts="/">
             <kbd>/</kbd>
           </label>
-          <label class="status-select-label" for="status-filter">Readiness
-            <select id="status-filter">
-              <option value="all">All statuses</option>
+          <label class="control select">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#filter"/></svg>
+            <select aria-label="Filter by status" id="status-filter">
+              <option value="">All statuses</option>
               <option value="candidate">Candidate</option>
               <option value="verified-source">Source verified</option>
               <option value="runtime-check">Runtime check</option>
@@ -98,59 +99,153 @@
               <option value="needs-mac-variant">No Mac variant</option>
               <option value="needs-source">Needs source</option>
             </select>
+            <svg class="icon arrow" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
           </label>
+          <button class="control" type="button" id="saved-filter" aria-pressed="false">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bookmark"/></svg>Saved<span id="saved-count" hidden></span>
+          </button>
         </div>
-        <div class="category-filter" id="category-filter" role="group" aria-label="Filter by model category"></div>
-        <p class="status-legend"><strong>Reading the badges:</strong> candidate = plausible Mac option, not locally tested · source verified = upstream link checked · runtime check = verify app support · experimental = early community conversion · no source or Mac variant = not recommended yet.</p>
-        <p class="results-line" id="results-line" aria-live="polite">Loading models…</p>
-        <noscript><p class="noscript-note">Enable JavaScript to load and filter the catalog. The full data is available in the <a href="catalog.json">catalog JSON</a>.</p></noscript>
-        <div class="model-grid" id="model-grid"></div>
-        <div class="empty-state" id="empty-state" hidden>
-          <span aria-hidden="true">⌁</span>
-          <h3>No models found</h3>
-          <p>Try another search or clear one of the filters.</p>
-          <button type="button" class="text-button" id="clear-filters">Clear filters</button>
+        <div class="categories" id="category-filter" role="group" aria-label="Filter by category"></div>
+        <div class="results-bar">
+          <h2 id="catalog-title">Explore models <span id="results-line" role="status"></span></h2>
+          <div class="presentation" hidden>
+            <label class="select sort"><span>Sort by</span>
+              <select aria-label="Sort by" id="order">
+                <option value="featured">Featured</option>
+                <option value="small">Smallest first</option>
+                <option value="large">Largest first</option>
+                <option value="name">Name A–Z</option>
+              </select>
+              <svg class="icon arrow" aria-hidden="true"><use href="assets/icons.svg#down"/></svg>
+            </label>
+            <div class="view" role="group" aria-label="Layout">
+              <button class="icon-button" type="button" aria-pressed="true" aria-label="Grid view" title="Grid view" data-view="grid">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid"/></svg>
+              </button>
+              <button class="icon-button" type="button" aria-pressed="false" aria-label="List view" title="List view" data-view="list">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#list"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <p class="weights-note"><span aria-hidden="true">↗</span> Model files live with their publishers. This catalog links out; it never redistributes weights.</p>
+        <noscript><p>Search and filters require JavaScript. Browse the model sources below or <a href="catalog.json">download the catalog JSON</a>.</p></noscript>
+        <p class="load-error" role="alert" hidden>We couldn’t load the interactive catalog. <a href="./">Try again</a> or browse the directory below.</p>
+        <div class="directory">
+          <!-- directory:start -->
+          <p><strong>Language</strong><a href="https://huggingface.co/mlx-community/Qwen4-35B-A3B-4bit">Qwen4-35B-A3B</a> · <a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4">Muse Glimmer 1.5</a> · <a href="https://huggingface.co/mlx-community/Inkling-2-Mini-oQ4e-mtp">Inkling 2 Mini</a> · <a href="https://huggingface.co/botdevhq/Mistral-5-Nano-95B-MLX-64GB">Mistral 5 Nano</a> · Edgeo-145B Q3_K (needs source) · <a href="https://huggingface.co/VisualInference/Matilda-Quokka-1-40B-MLX-4bit">Matilda Quokka 1</a> · <a href="https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion-GGUF">ZAYA 1.5</a> · <a href="https://huggingface.co/mlx-community/Mellum2.1-12B-A2.5B-Thinking-6bit">Mellum 2.1</a> · <a href="https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit">Ternary Bonsai 2.5</a></p>
+          <p><strong>Decision</strong><a href="https://huggingface.co/MrKingLollipop/NVIDIA-Nemotron-3.5-Decision-8B-MLX-4bit">Nemotron 3.5 Decision</a> · <a href="https://huggingface.co/StrandsAgents/strands-decider-31B-gemma4-v2-2611">Strands Decider v2 31B</a></p>
+          <p><strong>Vision</strong><a href="https://huggingface.co/VisualInference/Molmo3-8B-MLX-4bit">Molmo 3 8B</a></p>
+          <p><strong>Image</strong><a href="https://huggingface.co/VisualInference/FLUX-3-Image-Klein-MLX-6bit">FLUX 3 Klein</a> · <a href="https://huggingface.co/mlx-community/Ming-Image-0.2-Design-Layer-8bit">Ming Image 0.2 Design Layer</a> · <a href="https://huggingface.co/Xylolabs/Unlimited-SVG-MLX-8bit">Unlimited-SVG</a> · <a href="https://huggingface.co/jlweights/Anima-Base-MLX-Serve">Anima</a></p>
+          <p><strong>Video</strong><a href="https://huggingface.co/moonbox-dev/hyperflow-h3-flash-MLX">HyperFlow H3 Flash</a> · <a href="https://huggingface.co/ddalcu/LTX-2.5-MLX-Serve-4bit">LTX 2.5</a></p>
+          <p><strong>Speech</strong><a href="https://huggingface.co/aruntemme/maya2-native-mlx-8bit">Maya 2 Native</a> · <a href="https://huggingface.co/mlx-community/ZONOS3-Mini-swift-ptq">ZONOS3 Mini</a></p>
+          <p><strong>Music</strong><a href="https://huggingface.co/vanch007/MiniMax-Music3-MLX-8bit">MiniMax Music 3</a> · <a href="https://huggingface.co/vanch007/magenta-realtime-3-mlx-4bit">Magenta RealTime 3</a></p>
+          <p><strong>Embedding</strong><a href="https://huggingface.co/unsloth/embeddinggemma-2-GGUF">EmbeddingGemma 2</a></p>
+          <p><strong>3D</strong><a href="https://huggingface.co/mlx-community/dust-research-v1-9b-6bit">Dust 9B</a> · <a href="https://huggingface.co/ddalcu/TRELLIS.2-4B-MLX-Serve-8bit">TRELLIS.2</a> · <a href="https://huggingface.co/speridlabs/idol">IDOL</a></p>
+          <p><strong>Time Series</strong><a href="https://huggingface.co/amazon/chronos-3-large">Chronos 3 Large</a></p>
+          <!-- directory:end -->
+        </div>
+        <div id="model-grid" data-view="grid"></div>
+        <div class="empty" hidden>
+          <img src="assets/map.png" width="84" height="84" alt="">
+          <h3></h3>
+          <p></p>
+          <button class="action" type="button" id="clear-filters">Clear filters</button>
+        </div>
       </section>
 
-      <section class="guide-section" id="how-to-read" aria-labelledby="guide-title">
-        <div class="guide-heading">
-          <p class="eyebrow">A FEW THINGS TO KNOW</p>
-          <h2 id="guide-title">A model that fits on disk may not fit in memory.</h2>
-          <p>Download size is only the start. Context length, image encoders, video frames, and macOS share the same unified-memory pool.</p>
+      <section class="guide" id="how-to-read" aria-labelledby="guide-title">
+        <div class="wrap">
+          <div class="guide-heading">
+            <img src="assets/map.png" alt="" width="84" height="84">
+            <div>
+              <p class="eyebrow">Field guide</p>
+              <h2 id="guide-title">Before you download</h2>
+            </div>
+          </div>
+          <div class="guide-steps">
+            <article>
+              <h3>01 <span>Match the runtime</span></h3>
+              <p>MLX is a framework for Apple Silicon. GGUF is a file format used by tools like llama.cpp. Check that your app supports the model’s architecture and task, especially for audio and video.</p>
+            </article>
+            <article>
+              <h3>02 <span>Leave room for macOS</span></h3>
+              <p>Download size estimates storage. A 64 GB Mac also needs memory for the OS, your prompt, and any image or video buffers. Start with a short context or a small image.</p>
+            </article>
+            <article>
+              <h3>03 <span>Pick just the files you need</span></h3>
+              <p>Read the source notes and license. Some repositories include several versions. For <a href="#embeddinggemma-2">EmbeddingGemma 2</a>, the Q8_0 weights and matching projector total about 0.86 GB.</p>
+            </article>
+          </div>
+          <details class="legend">
+            <summary>What do the status labels mean?</summary>
+            <p>These are research estimates for an M5 Pro with 64 GB of unified memory. No models have been benchmarked locally.</p>
+            <dl>
+              <dt>Candidate</dt><dd>A promising variant to evaluate on a Mac.</dd>
+              <dt>Source verified</dt><dd>The original checkpoint is available. Check the publisher’s setup instructions.</dd>
+              <dt>Runtime check</dt><dd>Confirm the loader, extra files, or memory requirements before downloading.</dd>
+              <dt>Experimental</dt><dd>An early community conversion that needs validation.</dd>
+              <dt>No Mac variant</dt><dd>The original model exists, but no suitable Apple Silicon build is confirmed.</dd>
+              <dt>Needs source</dt><dd>No verified source for this entry yet.</dd>
+            </dl>
+          </details>
         </div>
-        <div class="guide-grid">
-          <article class="guide-card">
-            <span class="guide-symbol" aria-hidden="true">01</span>
-            <h3>Sizes are estimates</h3>
-            <p>Shown sizes refer to selected weights or a repository snapshot and may change. They are not peak runtime memory.</p>
-          </article>
-          <article class="guide-card">
-            <span class="guide-symbol" aria-hidden="true">02</span>
-            <h3>Runtime matters</h3>
-            <p>MLX, GGUF, Transformers, diffusion, speech, and video pipelines are not interchangeable. Check the runtime named on each card.</p>
-          </article>
-          <article class="guide-card">
-            <span class="guide-symbol" aria-hidden="true">03</span>
-            <h3>Licenses travel upstream</h3>
-            <p>Every model keeps its own license. Some restrict commercial use, and community conversions may have separate terms.</p>
-          </article>
-        </div>
-        <p class="disclaimer">These recommendations are research candidates, not local benchmark results. Confirm source files, runtime support, and license terms before downloading.</p>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <a class="footer-wordmark" href="./"><img class="footer-logo" src="assets/logo.svg" alt=""> Mac AI Model Atlas</a>
-      <p>Made for curious Mac builders. No model weights hosted here.</p>
-      <div class="footer-links">
-        <a href="https://github.com/dmoliveira/local-ai-model-catalog/blob/main/CONTRIBUTING.md" rel="noopener">Suggest a correction</a>
-        <a href="https://github.com/dmoliveira/local-ai-model-catalog/releases" rel="noopener">Release notes</a>
-        <a href="https://github.com/dmoliveira/local-ai-model-catalog/blob/main/LICENSE" rel="noopener">MIT-licensed catalog</a>
-      </div>
+    <footer class="wrap">
+      <a class="brand" href="./"><img src="assets/mac.png" width="28" height="28" alt="">Model Atlas</a>
+      <a id="version" href="https://github.com/dmoliveira/local-ai-model-catalog/releases">Releases</a>
+      <span id="reviewed"></span>
+      <a href="catalog.json">Catalog JSON</a>
+      <a href="https://github.com/dmoliveira/local-ai-model-catalog/blob/main/CONTRIBUTING.md">Contribute</a>
+      <a href="https://github.com/dmoliveira/local-ai-model-catalog/blob/main/LICENSE">MIT license</a>
     </footer>
 
-    <script src="site.js" defer></script>
+    <template id="card">
+      <article class="model">
+        <div class="identity">
+          <img class="art" width="60" height="60" alt="">
+          <div><p class="category"></p><h3><a class="name"></a></h3></div>
+        </div>
+        <button class="bookmark icon-button" type="button">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bookmark"/></svg>
+        </button>
+        <p class="task"></p>
+        <div class="specs">
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg><span class="format"></span></span>
+          <span><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg><span class="size"></span></span>
+        </div>
+        <div class="card-bottom">
+          <span class="status"></span>
+          <span class="open" aria-hidden="true">Details<svg class="icon"><use href="assets/icons.svg#arrow"/></svg></span>
+        </div>
+      </article>
+    </template>
+
+    <dialog aria-labelledby="model-title">
+      <div class="sheet">
+        <button class="icon-button close" type="button" aria-label="Close details" autofocus>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg>
+        </button>
+        <div class="identity">
+          <img class="art" width="64" height="64" alt="">
+          <div><p class="category"></p><h2 id="model-title"></h2></div>
+        </div>
+        <p class="task"></p>
+        <div class="detail-actions">
+          <span class="status"></span>
+          <button class="bookmark" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bookmark"/></svg><span>Save</span></button>
+          <button id="copy" type="button"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#link"/></svg><span aria-live="polite">Copy link</span></button>
+        </div>
+        <dl class="spec-table"></dl>
+        <div class="memory">
+          <h3><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cpu"/></svg>64 GB memory estimate</h3>
+          <p class="fit"></p>
+        </div>
+        <h3>Source &amp; download notes</h3>
+        <p class="notes"></p>
+        <div class="sources"></div>
+      </div>
+    </dialog>
   </body>
 </html>

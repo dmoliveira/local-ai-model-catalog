@@ -1,181 +1,303 @@
-const grid = document.querySelector("#model-grid");
-const categoryFilter = document.querySelector("#category-filter");
-const searchInput = document.querySelector("#search-input");
-const statusFilter = document.querySelector("#status-filter");
-const resultsLine = document.querySelector("#results-line");
-const emptyState = document.querySelector("#empty-state");
-const statusLabels = {
-  candidate: "Candidate",
-  "verified-source": "Source verified",
-  "runtime-check": "Runtime check",
-  experimental: "Experimental",
-  "needs-mac-variant": "No Mac variant",
-  "needs-source": "Needs source",
-};
-const categoryIcons = {
-  Language: "◉",
-  Decision: "◇",
-  Vision: "◈",
-  Image: "▧",
-  Video: "▶",
-  Speech: "〰",
-  Music: "♫",
-  Embedding: "⌘",
-  "3D": "⬡",
-  "Time Series": "↗",
-};
-
+const $ = (selector, root = document) => root.querySelector(selector);
+const grid = $("#model-grid");
+const dialog = $("dialog");
+const search = $("#search-input");
+const statusFilter = $("#status-filter");
+const savedFilter = $("#saved-filter");
+const order = $("#order");
+const categories = $("#category-filter");
+const clear = $("#clear-filters");
+const statuses = new Map(Array.from(statusFilter.options, option => [option.value, option.text]));
+const pageTitle = document.title;
+const params = new URLSearchParams(location.search);
+const saved = new Set((readPreference("saved") || "").split(",").filter(Boolean));
 let models = [];
-let selectedCategory = "all";
+let category = "";
+let savedOnly = false;
 
-function makeElement(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
+// Private browsing can disable storage. Controls still work for this tab.
+function readPreference(key) {
+  try { return localStorage.getItem(`atlas.${key}`); } catch { return null; }
 }
 
-function makeLink(label, repo, className) {
-  const link = makeElement("a", className, label);
-  if (!repo) {
-    link.removeAttribute("href");
-    link.setAttribute("aria-disabled", "true");
-    link.classList.add("link-disabled");
-    return link;
-  }
-  link.href = `https://huggingface.co/${encodeURIComponent(repo).replace("%2F", "/")}`;
+function store(key, value) {
+  try { localStorage.setItem(`atlas.${key}`, value); } catch {}
+}
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function slug(category) {
+  return category.toLowerCase().replaceAll(" ", "-");
+}
+
+function icon(name) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  const use = document.createElementNS(ns, "use");
+  use.setAttribute("href", `assets/icons.svg#${name}`);
+  svg.append(use);
+  svg.classList.add("icon");
+  svg.setAttribute("aria-hidden", "true");
+  return svg;
+}
+
+function showSavedCount() {
+  const counter = $("#saved-count");
+  counter.hidden = !saved.size;
+  counter.textContent = saved.size;
+  savedFilter.setAttribute("aria-pressed", savedOnly);
+}
+
+function setBookmark(button, model) {
+  const active = saved.has(model.id);
+  button.setAttribute("aria-pressed", active);
+  button.setAttribute("aria-label", `Save ${model.name}`);
+  button.title = active ? "Remove from saved models" : "Save model";
+  const label = $("span", button);
+  if (label) label.textContent = active ? "Saved" : "Save";
+  button.onclick = () => {
+    if (active) saved.delete(model.id);
+    else saved.add(model.id);
+    store("saved", [...saved].join(","));
+    showSavedCount();
+    setBookmark(button, model);
+    if (savedOnly) {
+      render();
+      if (!dialog.open) ($(".bookmark", grid) || clear).focus();
+    } else if (dialog.contains(button)) {
+      const other = $(`[data-id="${model.id}"] .bookmark`, grid);
+      if (other) setBookmark(other, model);
+    }
+  };
+}
+
+function fillIdentity(root, model) {
+  root.dataset.category = slug(model.category);
+  $(".art", root).src = `assets/${root.dataset.category}.png`;
+  $(".category", root).textContent = model.category;
+  $(".task", root).textContent = model.task;
+  const badge = $(".status", root);
+  badge.textContent = statuses.get(model.status);
+  badge.dataset.status = model.status;
+  setBookmark($(".bookmark", root), model);
+}
+
+function card(model) {
+  const node = $("#card").content.firstElementChild.cloneNode(true);
+  node.dataset.id = model.id;
+  fillIdentity(node, model);
+  const link = $(".name", node);
+  link.textContent = model.name;
+  link.href = `#${model.id}`;
+  $(".format", node).textContent = model.macFormat || "No verified build";
+  $(".size", node).textContent = model.macSizeGb ? `~${model.macSizeGb} GB` : "Unknown size";
+  return node;
+}
+
+function sourceLink(repo, label, files) {
+  const link = element("a", label);
+  link.className = "action";
+  link.href = `https://huggingface.co/${repo}${files ? "/tree/main" : ""}`;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
+  link.title = repo;
+  link.append(icon("external"));
   return link;
 }
 
-function makeDetail(label, value) {
-  const wrapper = makeElement("div", "detail-row");
-  wrapper.append(makeElement("dt", "", label), makeElement("dd", "", value || "Not verified"));
-  return wrapper;
+function openLinkedModel() {
+  const model = models.find(m => `#${m.id}` === location.hash);
+  if (!model) {
+    document.title = pageTitle;
+    dialog.close();
+    return;
+  }
+  document.title = `${model.name} | Mac AI Model Atlas`;
+  fillIdentity(dialog, model);
+  $("#model-title").textContent = model.name;
+  const specs = [
+    ["Parameters", model.parameters],
+    ["Format", model.macFormat || "No verified Mac build"],
+    ["Download", model.macSizeNote],
+    ["Runtime", model.runtime],
+    ["License", model.license],
+  ];
+  $(".spec-table").replaceChildren(...specs.flatMap(([key, value]) => [element("dt", key), element("dd", value)]));
+  $(".fit").textContent = model.fit64gb;
+  $(".notes").textContent = model.notes;
+  const sources = $(".sources");
+  sources.replaceChildren();
+  if (model.macRepo) sources.append(sourceLink(model.macRepo, "Files on Hugging Face", true));
+  if (model.sourceRepo) sources.append(sourceLink(model.sourceRepo, "Original model", false));
+  sources.hidden = !sources.children.length;
+  $("#copy span").textContent = "Copy link";
+  dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
-function makeCard(model) {
-  const card = makeElement("article", "model-card");
-  card.dataset.category = model.category;
+window.addEventListener("hashchange", openLinkedModel);
+$(".close").onclick = () => dialog.close();
+dialog.onclick = event => {
+  if (event.target === dialog) dialog.close();
+};
+dialog.onclose = () => {
+  document.title = pageTitle;
+  if (models.some(m => `#${m.id}` === location.hash)) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+};
+$("#copy").onclick = async () => {
+  const link = location.origin + location.pathname + location.hash;
+  try {
+    await navigator.clipboard.writeText(link);
+    $("#copy span").textContent = "Copied!";
+  } catch {
+    window.prompt("Copy model link", link);
+  }
+};
 
-  const top = makeElement("div", "card-topline");
-  const category = makeElement("span", "category-label");
-  const icon = makeElement("span", "category-icon", categoryIcons[model.category] || "✳");
-  icon.setAttribute("aria-hidden", "true");
-  category.append(icon, document.createTextNode(model.category));
-  const status = makeElement("span", `status-badge status-${model.status}`, statusLabels[model.status] || model.status);
-  top.append(category, status);
-
-  const title = makeElement("h3", "model-title", model.name);
-  const task = makeElement("p", "model-task", model.task);
-  const details = makeElement("dl", "model-details");
-  details.append(
-    makeDetail("Parameters", model.parameters),
-    makeDetail("Mac format", model.macFormat || "No verified Mac variant"),
-    makeDetail("Runtime", model.runtime),
-  );
-  const memory = makeElement("div", "memory-note");
-  memory.append(makeElement("strong", "", model.macSizeGb ? `≈ ${model.macSizeGb} GB` : "No size estimate"));
-  memory.append(makeElement("span", "", model.macSizeNote || "Selected artifact size not verified"));
-
-  const fit = makeElement("p", "fit-note", model.fit64gb);
-  const links = makeElement("div", "card-links");
-  links.append(
-    makeLink("Mac variant ↗", model.macRepo, "card-link card-link-primary"),
-    makeLink("Original model ↗", model.sourceRepo, "card-link card-link-secondary"),
-  );
-  const license = makeElement("p", "license-line", `License: ${model.license}`);
-
-  const notes = makeElement("details", "model-notes");
-  const summary = makeElement("summary", "", "Source & download notes");
-  notes.append(summary, makeElement("p", "", model.notes));
-
-  card.append(top, title, task, details, memory, fit, links, license, notes);
-  return card;
-}
-
-function renderCategories() {
-  const categories = ["all", ...new Set(models.map((model) => model.category).sort((a, b) => a.localeCompare(b)))];
-  categoryFilter.replaceChildren();
-  for (const category of categories) {
-    const button = makeElement("button", "category-chip", category === "all" ? "All models" : category);
+function makeCategories() {
+  const groups = [...new Set(models.map(m => m.category))];
+  if (groups.includes(params.get("category"))) category = params.get("category");
+  for (const group of ["", ...groups]) {
+    const button = element("button", group || "All");
     button.type = "button";
-    button.dataset.category = category;
-    button.setAttribute("aria-pressed", String(category === selectedCategory));
-    button.addEventListener("click", () => {
-      selectedCategory = category;
-      renderCategories();
-      renderModels();
-    });
-    categoryFilter.append(button);
+    button.dataset.category = group;
+    button.prepend(icon(group ? slug(group) : "grid"));
+    button.onclick = () => {
+      category = group;
+      render();
+    };
+    categories.append(button);
+  }
+  $("#category-count").textContent = groups.length;
+}
+
+function bySize(a, b) {
+  if (a.macSizeGb == null || b.macSizeGb == null) return (a.macSizeGb == null) - (b.macSizeGb == null);
+  return (a.macSizeGb - b.macSizeGb) * (order.value === "large" ? -1 : 1);
+}
+
+function render() {
+  const terms = search.value.toLowerCase().trim().split(/\s+/);
+  const visible = models.filter(model =>
+    (!category || category === model.category) &&
+    (!statusFilter.value || statusFilter.value === model.status) &&
+    (!savedOnly || saved.has(model.id)) &&
+    terms.every(term => model.searchText.includes(term))
+  );
+  if (order.value === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
+  if (["small", "large"].includes(order.value)) visible.sort(bySize);
+  for (const button of categories.children) {
+    button.setAttribute("aria-pressed", button.dataset.category === category);
+  }
+  const filters = new URLSearchParams();
+  if (category) filters.set("category", category);
+  if (search.value) filters.set("q", search.value);
+  if (statusFilter.value) filters.set("status", statusFilter.value);
+  if (order.value !== "featured") filters.set("sort", order.value);
+  if (savedOnly) filters.set("saved", "1");
+  const query = filters.size ? `?${filters}` : "";
+  if (location.search !== query) history.replaceState(null, "", location.pathname + query + location.hash);
+
+  $("#results-line").textContent = visible.length;
+  $("#results-line").setAttribute("aria-label", `${visible.length} models shown`);
+  grid.replaceChildren(...visible.map(card));
+  $(".empty").hidden = !!visible.length;
+  if (!visible.length) {
+    const noBookmarks = savedOnly && !saved.size;
+    $(".empty h3").textContent = noBookmarks ? "No saved models yet" : "No matching models";
+    $(".empty p").textContent = noBookmarks
+      ? "Use the bookmark on a model to keep it in this browser."
+      : "Try a different search or clear your filters.";
   }
 }
 
-function renderModels() {
-  const query = searchInput.value.trim().toLocaleLowerCase();
-  const selectedStatus = statusFilter.value;
-  const visible = models.filter((model) => {
-    if (selectedCategory !== "all" && model.category !== selectedCategory) return false;
-    if (selectedStatus !== "all" && model.status !== selectedStatus) return false;
-    if (!query) return true;
-    const searchable = [
-      model.name,
-      model.category,
-      model.task,
-      model.parameters,
-      model.macRepo,
-      model.sourceRepo,
-      model.macFormat,
-      model.runtime,
-      model.license,
-      model.notes,
-    ].filter(Boolean).join(" ").toLocaleLowerCase();
-    return searchable.includes(query);
-  });
-
-  grid.replaceChildren(...visible.map(makeCard));
-  resultsLine.textContent = `${visible.length} ${visible.length === 1 ? "model" : "models"} shown${selectedCategory === "all" ? "" : ` in ${selectedCategory}`}`;
-  emptyState.hidden = visible.length > 0;
-  grid.hidden = visible.length === 0;
+function setView(view) {
+  grid.dataset.view = view;
+  for (const button of $(".view").children) {
+    button.setAttribute("aria-pressed", button.dataset.view === view);
+  }
 }
+
+search.oninput = render;
+statusFilter.onchange = render;
+order.onchange = render;
+savedFilter.onclick = () => {
+  savedOnly = !savedOnly;
+  showSavedCount();
+  render();
+};
+clear.onclick = () => {
+  category = search.value = statusFilter.value = "";
+  savedOnly = false;
+  showSavedCount();
+  render();
+  search.focus();
+};
+for (const button of $(".view").children) {
+  button.onclick = () => {
+    setView(button.dataset.view);
+    store("view", button.dataset.view);
+  };
+}
+const themeButton = $("#theme");
+themeButton.setAttribute("aria-pressed", document.documentElement.dataset.theme === "dark");
+themeButton.onclick = () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  themeButton.setAttribute("aria-pressed", theme === "dark");
+  store("theme", theme);
+};
+document.addEventListener("keydown", event => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey || dialog.open) return;
+  if (!event.target.matches("input,select,textarea")) {
+    event.preventDefault();
+    search.focus();
+  }
+});
 
 async function loadCatalog() {
-  try {
-    const response = await fetch("catalog.json");
-    if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
-    const catalog = await response.json();
-    models = catalog.models;
-    document.querySelector("#model-count").textContent = String(models.length).padStart(2, "0");
-    document.querySelector("#category-count").textContent = String(new Set(models.map((model) => model.category)).size).padStart(2, "0");
-    document.querySelector("#catalog-meta").textContent = `CATALOG v${catalog.catalogVersion} · REVIEWED ${catalog.lastReviewed}`;
-    renderCategories();
-    renderModels();
-  } catch (error) {
-    resultsLine.textContent = "The catalog could not be loaded.";
-    emptyState.hidden = false;
-    emptyState.querySelector("h3").textContent = "Catalog data unavailable";
-    emptyState.querySelector("p").textContent = "Refresh the page, or open the repository to view the catalog JSON.";
-    document.querySelector("#catalog-meta").textContent = "Could not load catalog data";
-    console.error(error);
+  const response = await fetch("catalog.json");
+  if (!response.ok) throw new Error(`Catalog request failed (${response.status})`);
+  const catalog = await response.json();
+  const featured = catalog.featured || [];
+  const rank = model => featured.includes(model.id) ? featured.indexOf(model.id) : featured.length;
+  models = catalog.models.sort((a, b) => rank(a) - rank(b));
+  for (const m of models) {
+    m.searchText = [m.name, m.category, m.task, m.parameters, m.macRepo, m.sourceRepo,
+      m.macFormat, m.runtime, m.license, m.notes].join(" ").toLowerCase();
   }
+  $("#model-count").textContent = models.length;
+  $("#version").textContent = `v${catalog.catalogVersion}`;
+  $("#version").href += `/tag/v${catalog.catalogVersion}`;
+  $("#reviewed").textContent = `Reviewed ${catalog.lastReviewed}`;
+  makeCategories();
+  search.value = params.get("q") || "";
+  if (statuses.has(params.get("status"))) statusFilter.value = params.get("status");
+  if (Array.from(order.options).some(o => o.value === params.get("sort"))) order.value = params.get("sort");
+  for (const id of saved) {
+    if (!models.some(m => m.id === id)) saved.delete(id);
+  }
+  savedOnly = params.get("saved") === "1";
+  showSavedCount();
+  setView(readPreference("view") === "list" ? "list" : "grid");
+  render();
+  $(".directory").hidden = true;
+  $(".controls").hidden = $(".presentation").hidden = false;
+  if (category) {
+    const selected = $('[aria-pressed="true"]', categories);
+    categories.scrollLeft = selected.offsetLeft - categories.offsetLeft - 12;
+  }
+  openLinkedModel();
+  if (location.hash === "#how-to-read") $(".guide").scrollIntoView();
 }
 
-searchInput.addEventListener("input", renderModels);
-statusFilter.addEventListener("change", renderModels);
-document.querySelector("#clear-filters").addEventListener("click", () => {
-  searchInput.value = "";
-  statusFilter.value = "all";
-  selectedCategory = "all";
-  renderCategories();
-  renderModels();
-  searchInput.focus();
+loadCatalog().catch(error => {
+  $(".load-error").hidden = false;
+  console.error(error);
 });
-document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) {
-    event.preventDefault();
-    searchInput.focus();
-  }
-});
-
-loadCatalog();

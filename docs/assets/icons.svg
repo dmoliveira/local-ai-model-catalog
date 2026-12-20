@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="search" viewBox="0 0 24 24">
+    <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+  </symbol>
+  <symbol id="filter" viewBox="0 0 24 24">
+    <path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5Z"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+    <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+  </symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+  <symbol id="cpu" viewBox="0 0 24 24">
+    <rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zm0-7v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/>
+  </symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24">
+    <path d="m10 14 4-4m-2-4 1.5-1.5a4.3 4.3 0 0 1 6 6L17 13a4 4 0 0 1-4 .9m-1 4.1-1.5 1.5a4.3 4.3 0 1 1-6-6L7 11a4 4 0 0 1 4-.9"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.1.79-.25.79-.56v-2c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.97.11-.75.41-1.26.74-1.55-2.57-.3-5.28-1.29-5.28-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.2a11.19 11.19 0 0 1 5.83 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.08.74.82 1.2 1.86 1.2 3.13 0 4.47-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.16v3.02c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+  </symbol>
+  <symbol id="language" viewBox="0 0 24 24">
+    <path d="M3 20V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8Z"/><path d="M8 10.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/>
+  </symbol>
+  <symbol id="image" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m5 20 9-10 7 7"/>
+  </symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V6l12-3v11"/><ellipse cx="6" cy="17.5" rx="3" ry="2.5"/><ellipse cx="18" cy="14.5" rx="3" ry="2.5"/></symbol>
+  <symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="m15 10 7-4v12l-7-4"/></symbol>
+  <symbol id="speech" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0m-7 7v5m-3 0h6"/></symbol>
+  <symbol id="3d" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="vision" viewBox="0 0 24 24"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="decision" viewBox="0 0 24 24"><path d="M12 21v-5L5 9V4m7 12 7-7V4M2 7l3-3 3 3m8 0 3-3 3 3"/></symbol>
+  <symbol id="embedding" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="m7.5 6.5 8 1M6 8.5l2 7m3 1 5.5-6.5"/></symbol>
+  <symbol id="time-series" viewBox="0 0 24 24"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></symbol>
+  <symbol id="glint" viewBox="0 0 24 24">
+    <path stroke="none" fill="currentColor" d="M9 3h2v5h2v2h2v2h4v2h-4v2h-2v2h-2v5H9v-5H7v-2H5v-2H1v-2h4v-2h2V8h2zm10-3h1v3h3v1h-3v3h-1V4h-3V3h3Z"/>
+  </symbol>
+</svg>

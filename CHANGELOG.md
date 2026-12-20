@@ -2,6 +2,13 @@
 
 Notable changes to the catalog and site are recorded here. Individual model licenses and revisions remain controlled by their upstream authors.
 
+## [0.2.0](releases/v0.2.0.md) - 2026-12-20
+
+- Added an illustrated mountain panorama, a pixel Mac logo, ten category icons, and light and dark previews for GitHub.
+- Added a compact list, download-size sorting, browser bookmarks, dark mode, and shareable model details and filters.
+- Linked each model from the README and added a static source directory for browsers without JavaScript.
+- Added a sync check for the two directories and validation for artwork, featured models, and versioned release notes.
+
 ## [0.1.0] - 2026-12-20
 
 ### Added

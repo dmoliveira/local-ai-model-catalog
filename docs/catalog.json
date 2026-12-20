@@ -1,16 +1,17 @@
 {
   "title": "Mac AI Model Atlas",
-  "description": "A curated, practical catalog of local AI models and Apple Silicon-friendly variants.",
-  "catalogVersion": "0.1.0",
+  "description": "Compare local AI models for Apple Silicon by task, download size, runtime and estimated memory needs.",
+  "catalogVersion": "0.2.0",
   "lastReviewed": "2026-12-20",
   "targetHardware": "Apple Silicon M5 Pro with 64 GB unified memory",
   "sizePolicy": "Sizes are approximate download/storage sizes, not peak runtime memory. Large context windows, image encoders, video frames, and macOS all need additional unified memory.",
+  "featured": ["qwen4-35b-a3b", "flux-3-klein", "minimax-music-3", "molmo-3-8b", "hyperflow-h3-flash", "dust-9b"],
   "models": [
     {
       "id": "qwen4-35b-a3b",
       "name": "Qwen4-35B-A3B",
       "category": "Language",
-      "task": "General AI, agents, and multimodal chat",
+      "task": "Multimodal chat, reasoning and agents",
       "parameters": "35B total / about 3B active",
       "listedSizeGb": 36,
       "sourceRepo": "Qwen/Qwen4-35B-A3B",
@@ -64,7 +65,7 @@
       "id": "mistral-5-nano",
       "name": "Mistral 5 Nano",
       "category": "Language",
-      "task": "Large-model experimentation",
+      "task": "Large-scale language model experiments",
       "parameters": "95B total / about 6.7B active",
       "listedSizeGb": 46.4,
       "sourceRepo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -182,7 +183,7 @@
       "macSizeNote": "About 4.8 GB repository storage",
       "runtime": "MLX custom decision head",
       "fit64gb": "Comfortable.",
-      "license": "NVIDIA Open Model License 1.1",
+      "license": "OpenMDW-1.1",
       "status": "runtime-check",
       "notes": "This is a decision/classification model, not a general chat model. The Apple conversion is a small community release and needs a behavior check."
     },
@@ -256,7 +257,7 @@
       "fit64gb": "Likely workable, but reserve memory for the encoder and image pipeline.",
       "license": "MIT",
       "status": "candidate",
-      "notes": "The screenshot's ammarck repository returned an unavailable response. This public mlx-community conversion is the verified alternative."
+      "notes": "This is the Design Layer checkpoint. The original ammarck/Ming-Image-0.2-Design-MLX link was unavailable at review time."
     },
     {
       "id": "hyperflow-h3-flash",
@@ -317,7 +318,7 @@
       "name": "MiniMax Music 3",
       "category": "Music",
       "task": "Text-to-music generation",
-      "parameters": "Not stated in the supplied list",
+      "parameters": "Not specified",
       "listedSizeGb": 27.5,
       "sourceRepo": "MiniMaxAI/MiniMax-Music3",
       "macRepo": "vanch007/MiniMax-Music3-MLX-8bit",
@@ -328,7 +329,7 @@
       "fit64gb": "Weights should fit; audio generation has additional runtime memory needs.",
       "license": "MiniMax Music 3 Community License",
       "status": "candidate",
-      "notes": "This community conversion is Apple-Silicon-oriented. Review the upstream and conversion licenses."
+      "notes": "Check which audio decoder the conversion needs and review the terms for both the original model and the conversion."
     },
     {
       "id": "magenta-realtime-3",
@@ -346,7 +347,7 @@
       "fit64gb": "Comfortable weight size.",
       "license": "CC-BY-4.0",
       "status": "experimental",
-      "notes": "The MLX conversion currently has very low download counts. Prefer the official model if the community conversion fails validation."
+      "notes": "Check that the playback client supports the quantized checkpoint. The official model uses a separate audio pipeline."
     },
     {
       "id": "embeddinggemma-2",
@@ -418,7 +419,7 @@
       "fit64gb": "Comfortable.",
       "license": "MIT",
       "status": "candidate",
-      "notes": "This was added from the second supplied image. The MLX repository includes model code and benchmark artifacts."
+      "notes": "The MLX repository includes a custom SVG helper, model code and benchmark files. Check the helper instructions before exporting."
     },
     {
       "id": "trellis-2",
@@ -436,7 +437,7 @@
       "fit64gb": "Memory estimate is reasonable, but the Apple conversion is experimental and not locally tested.",
       "license": "MIT with bundled DINOv3 license",
       "status": "experimental",
-      "notes": "The official Microsoft repository is 16.2 GB and is not itself an MLX conversion. The MLX-Serve alternative has very low download counts."
+      "notes": "The original Microsoft checkpoint is about 16.2 GB. Check the MLX-Serve instructions for encoder requirements and the separate DINOv3 terms."
     },
     {
       "id": "idol",
@@ -454,7 +455,7 @@
       "fit64gb": "Likely comfortable; verify the pipeline's Apple GPU support.",
       "license": "Apache-2.0",
       "status": "runtime-check",
-      "notes": "The screenshot's repository spelling omitted the final s; the public repository is speridlabs/idol."
+      "notes": "Use the official speridlabs/idol pipeline. Check which rendering steps support Metal before loading the weights."
     },
     {
       "id": "ltx-2-5",
@@ -472,7 +473,7 @@
       "fit64gb": "Borderline. Start with short, low-resolution clips and watch unified memory.",
       "license": "LTX-2 Community License Agreement",
       "status": "runtime-check",
-      "notes": "The 4-bit conversion is smaller than the supplied 8-bit option, but video encoders and frame buffers add substantial runtime memory."
+      "notes": "The 4-bit conversion saves space over the 8-bit option, but video encoders and frame buffers add substantial runtime memory."
     },
     {
       "id": "anima",
@@ -490,7 +491,7 @@
       "fit64gb": "Comfortable.",
       "license": "Non-commercial license",
       "status": "candidate",
-      "notes": "The mflux-community link in the screenshot was unavailable. This public MLX-Serve conversion is non-commercial; verify terms before use."
+      "notes": "The mflux-community/anima-base-mlx-bf16 link was unavailable at review time. The linked MLX-Serve conversion is for non-commercial use."
     }
   ]
 }

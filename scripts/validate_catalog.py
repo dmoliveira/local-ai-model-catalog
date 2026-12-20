@@ -2,7 +2,9 @@
 """Validate catalog structure and the static pages deployment inputs."""
 
 import json
+import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +16,10 @@ REQUIRED_FIELDS = {
     "task",
     "parameters",
     "macFormat",
+    "macSizeGb",
+    "macSizeNote",
+    "sourceRepo",
+    "macRepo",
     "runtime",
     "fit64gb",
     "license",
@@ -45,6 +51,10 @@ def main() -> None:
         fail("models must be a non-empty array")
 
     seen_ids: set[str] = set()
+    icons = {icon.get("id") for icon in ET.parse(ROOT / "docs/assets/icons.svg").getroot()}
+    html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    status_select = html.partition('id="status-filter"')[2].partition("</select>")[0]
+    statuses = set(re.findall(r'<option value="([\w-]+)">', status_select))
     for index, model in enumerate(models):
         location = f"models[{index}]"
         if not isinstance(model, dict):
@@ -53,29 +63,48 @@ def main() -> None:
         if missing:
             fail(f"{location} is missing: {', '.join(sorted(missing))}")
         model_id = model["id"]
-        if not isinstance(model_id, str) or not model_id.strip():
-            fail(f"{location}.id must be a non-empty string")
+        if not isinstance(model_id, str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", model_id):
+            fail(f"{location}.id must be a lowercase URL slug")
         if model_id in seen_ids:
             fail(f"duplicate model id: {model_id}")
         seen_ids.add(model_id)
+        category = model["category"].lower().replace(" ", "-")
+        if category not in icons or not (ROOT / "docs/assets" / f"{category}.png").is_file():
+            fail(f"{location}: missing category icon or illustration for {category}")
+        if model["status"] not in statuses:
+            fail(f"{location}: unknown status {model['status']}")
+        size = model["macSizeGb"]
+        if size is not None and (type(size) not in (float, int) or size <= 0):
+            fail(f"{location}.macSizeGb must be positive or null")
 
         for field in ("sourceRepo", "macRepo"):
             repo = model.get(field)
             if repo is not None and (
                 not isinstance(repo, str)
-                or repo.count("/") != 1
-                or any(part in ("", ".", "..") for part in repo.split("/"))
+                or not re.fullmatch(r"[\w-]+/[\w-][\w.-]*", repo)
             ):
                 fail(f"{location}.{field} must be null or an owner/repository pair")
 
+    featured = catalog.get("featured", [])
+    if len(set(featured)) != len(featured) or set(featured) - seen_ids:
+        fail("featured must contain unique model IDs found in the catalog")
     for relative in (
         "docs/index.html",
         "docs/site.css",
         "docs/site.js",
-        "docs/assets/hero.svg",
-        "docs/assets/logo.svg",
+        "docs/assets/atlas-sunset.webp",
+        "docs/assets/atlas-mobile.webp",
+        "docs/assets/mac.png",
+        "docs/assets/map.png",
+        "docs/assets/banner.jpg",
+        "docs/assets/social.jpg",
+        "docs/assets/catalog-light.png",
+        "docs/assets/catalog-dark.png",
+        "docs/assets/dm-sans-latin.woff2",
+        "docs/assets/OFL.txt",
         "docs/robots.txt",
         "docs/sitemap.xml",
+        f"releases/v{catalog['catalogVersion']}.md",
     ):
         if not (ROOT / relative).is_file():
             fail(f"missing Pages input: {relative}")

@@ -23,7 +23,10 @@ jobs:
         with:
           python-version: "3.x"
       - name: Validate catalog
-        run: python scripts/validate_catalog.py
+        run: |
+          python scripts/validate_catalog.py
+          python scripts/sync_directory.py --check
+          node --check docs/site.js
 
   deploy:
     needs: validate
