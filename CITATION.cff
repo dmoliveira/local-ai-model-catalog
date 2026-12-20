@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If this catalog is useful in your work, please cite it."
+title: "Mac AI Model Atlas"
+abstract: "A searchable catalog of local AI models and Apple Silicon-friendly variants, with practical storage, runtime, license, and unified-memory notes."
+authors:
+  - name: dmoliveira
+version: 0.1.0
+date-released: 2026-12-20
+url: "https://github.com/dmoliveira/local-ai-model-catalog"
+license: MIT

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f5ed">
+    <meta name="description" content="Explore a practical catalog of local AI models for Apple Silicon. Compare Mac-friendly quantizations, approximate model sizes, runtimes, licenses, and 64 GB unified-memory notes.">
+    <meta name="keywords" content="local AI models, Apple Silicon AI, Mac AI models, MLX models, GGUF, 64GB unified memory, model catalog">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://dmoliveira.github.io/local-ai-model-catalog/">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="site.css">
+    <title>Mac AI Model Atlas — Local AI Models for Apple Silicon</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mac AI Model Atlas">
+    <meta property="og:title" content="Mac AI Model Atlas — Local AI Models for Apple Silicon">
+    <meta property="og:description" content="Compare local AI models, Mac-friendly variants, runtimes, licenses, and 64 GB unified-memory fit.">
+    <meta property="og:url" content="https://dmoliveira.github.io/local-ai-model-catalog/">
+    <meta property="og:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/hero.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mac AI Model Atlas">
+    <meta name="twitter:description" content="A practical, searchable local AI model catalog for Apple Silicon.">
+    <meta name="twitter:image" content="https://dmoliveira.github.io/local-ai-model-catalog/assets/hero.svg">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Mac AI Model Atlas",
+        "description": "A searchable catalog of local AI models and Apple Silicon-friendly variants, with practical storage, runtime, license, and unified-memory notes.",
+        "url": "https://dmoliveira.github.io/local-ai-model-catalog/",
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Mac AI Model Atlas",
+          "url": "https://dmoliveira.github.io/local-ai-model-catalog/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#catalog">Skip to the model catalog</a>
+    <header class="site-header">
+      <a class="wordmark" href="./" aria-label="Mac AI Model Atlas home">
+        <img class="brand-logo" src="assets/logo.svg" alt="">
+        <span>MODEL <strong>ATLAS</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#catalog">Explore models</a>
+        <a href="#how-to-read">How to read this</a>
+        <a href="https://github.com/dmoliveira/local-ai-model-catalog" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> FIELD GUIDE · APPLE SILICON</p>
+          <h1 id="page-title">Your next local AI model, <em>mapped.</em></h1>
+          <p class="hero-intro">A practical, no-weights-hosted guide to choosing local AI for Apple Silicon—from quick chat models to image, audio, video, and 3D tools.</p>
+          <a class="primary-link" href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
+          <p class="hero-footnote">Research focus: M5 Pro · 64 GB unified memory</p>
+        </div>
+        <div class="hero-art-wrap">
+          <img class="hero-art" src="assets/hero.svg" alt="Mac AI Model Atlas: a map of model nodes orbiting a central Apple Silicon chip">
+          <span class="hero-index" aria-hidden="true">LOCAL / 001</span>
+        </div>
+      </section>
+
+      <section class="stats-band" aria-label="Catalog summary">
+        <div class="stat-item"><span class="stat-number" id="model-count">—</span><span class="stat-label">models mapped</span></div>
+        <div class="stat-item"><span class="stat-number" id="category-count">—</span><span class="stat-label">workload families</span></div>
+        <div class="stat-item"><span class="stat-number">64<span class="stat-unit"> GB</span></span><span class="stat-label">memory lens</span></div>
+        <p id="catalog-meta" class="catalog-meta">Loading catalog data…</p>
+      </section>
+
+      <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FIND YOUR FIT</p>
+            <h2 id="catalog-title">The model map</h2>
+          </div>
+          <p class="section-note">Compare the recommended Mac-ready artifact, not just the headline parameter count.</p>
+        </div>
+
+        <div class="catalog-controls">
+          <label class="search-box" for="search-input">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Search models, tasks, runtimes, or repositories</span>
+            <input id="search-input" type="search" placeholder="Search models, tasks, runtimes…" autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <label class="status-select-label" for="status-filter">Readiness
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="candidate">Candidate</option>
+              <option value="verified-source">Source verified</option>
+              <option value="runtime-check">Runtime check</option>
+              <option value="experimental">Experimental</option>
+              <option value="needs-mac-variant">No Mac variant</option>
+              <option value="needs-source">Needs source</option>
+            </select>
+          </label>
+        </div>
+        <div class="category-filter" id="category-filter" role="group" aria-label="Filter by model category"></div>
+        <p class="status-legend"><strong>Reading the badges:</strong> candidate = plausible Mac option, not locally tested · source verified = upstream link checked · runtime check = verify app support · experimental = early community conversion · no source or Mac variant = not recommended yet.</p>
+        <p class="results-line" id="results-line" aria-live="polite">Loading models…</p>
+        <noscript><p class="noscript-note">Enable JavaScript to load and filter the catalog. The full data is available in the <a href="catalog.json">catalog JSON</a>.</p></noscript>
+        <div class="model-grid" id="model-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <span aria-hidden="true">⌁</span>
+          <h3>No models found</h3>
+          <p>Try another search or clear one of the filters.</p>
+          <button type="button" class="text-button" id="clear-filters">Clear filters</button>
+        </div>
+        <p class="weights-note"><span aria-hidden="true">↗</span> Model files live with their publishers. This catalog links out; it never redistributes weights.</p>
+      </section>
+
+      <section class="guide-section" id="how-to-read" aria-labelledby="guide-title">
+        <div class="guide-heading">
+          <p class="eyebrow">A FEW THINGS TO KNOW</p>
+          <h2 id="guide-title">A model that fits on disk may not fit in memory.</h2>
+          <p>Download size is only the start. Context length, image encoders, video frames, and macOS share the same unified-memory pool.</p>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="guide-symbol" aria-hidden="true">01</span>
+            <h3>Sizes are estimates</h3>
+            <p>Shown sizes refer to selected weights or a repository snapshot and may change. They are not peak runtime memory.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-symbol" aria-hidden="true">02</span>
+            <h3>Runtime matters</h3>
+            <p>MLX, GGUF, Transformers, diffusion, speech, and video pipelines are not interchangeable. Check the runtime named on each card.</p>
+          </article>
+          <article class="guide-card">
+            <span class="guide-symbol" aria-hidden="true">03</span>
+            <h3>Licenses travel upstream</h3>
+            <p>Every model keeps its own license. Some restrict commercial use, and community conversions may have separate terms.</p>
+          </article>
+        </div>
+        <p class="disclaimer">These recommendations are research candidates, not local benchmark results. Confirm source files, runtime support, and license terms before downloading.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-wordmark" href="./"><img class="footer-logo" src="assets/logo.svg" alt=""> Mac AI Model Atlas</a>
+      <p>Made for curious Mac builders. No model weights hosted here.</p>
+      <div class="footer-links">
+        <a href="https://github.com/dmoliveira/local-ai-model-catalog/blob/main/CONTRIBUTING.md" rel="noopener">Suggest a correction</a>
+        <a href="https://github.com/dmoliveira/local-ai-model-catalog/releases" rel="noopener">Release notes</a>
+        <a href="https://github.com/dmoliveira/local-ai-model-catalog/blob/main/LICENSE" rel="noopener">MIT-licensed catalog</a>
+      </div>
+    </footer>
+
+    <script src="site.js" defer></script>
+  </body>
+</html>
