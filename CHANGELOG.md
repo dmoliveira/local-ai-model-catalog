@@ -2,6 +2,11 @@
 
 Notable changes to the catalog and site are recorded here. Individual model licenses and revisions remain controlled by their upstream authors.
 
+## [0.5.0](releases/v0.5.0.md) - 2026-12-23
+
+- Added dedicated document parsing, speech recognition and diarization, music understanding, and retrieval reranking models.
+- Marked specialist MLX runtimes and community ports for compatibility checks.
+
 ## [0.4.0](releases/v0.4.0.md) - 2026-12-23
 
 - Added Apple Silicon language variants from OpenAI, Google, DeepSeek, Microsoft, NVIDIA, ByteDance, Cohere, IBM, Z.ai, Moonshot, AllenAI, and Tencent, with runtime caveats for custom architectures.

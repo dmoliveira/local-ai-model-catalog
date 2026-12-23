@@ -1,7 +1,7 @@
 {
   "title": "Mac AI Model Atlas",
   "description": "Compare local AI models for Apple Silicon by task, runtime and download size relative to your Mac’s unified memory.",
-  "catalogVersion": "0.4.0",
+  "catalogVersion": "0.5.0",
   "lastReviewed": "2026-12-23",
   "targetHardware": "Apple Silicon M5 Pro with 64 GB unified memory",
   "hardware": {
@@ -538,6 +538,24 @@
       "notes": "Tencent's November 2026 compact multimodal model supports generation, visual/text retrieval, and structured decisions. It uses its bundled runtime rather than a generic text-model loader."
     },
     {
+      "id": "granite-docling-v2-500m",
+      "name": "Granite-Docling V2 500M",
+      "category": "Vision",
+      "task": "Document OCR, layout, tables, formulas, and structured extraction",
+      "parameters": "0.5B",
+      "listedSizeGb": 1.17,
+      "sourceRepo": "ibm-granite/granite-docling-v2-500m",
+      "macRepo": "ibm-granite/granite-docling-v2-500m-mlx",
+      "macFormat": "MLX BF16",
+      "macSizeGb": 1.17,
+      "macSizeNote": "About 1.17 GB repository storage",
+      "runtime": "MLX-VLM / Docling; verify the installed version",
+      "fit64gb": "Comfortable by weight size; page resolution and document length affect runtime memory.",
+      "license": "Apache-2.0",
+      "status": "runtime-check",
+      "notes": "IBM's dedicated document parser complements general vision models. The model card reports 94.0% content accuracy pooled across 20,502 pages; treat that as an upstream benchmark, not a local catalog result."
+    },
+    {
       "id": "flux-3-klein",
       "name": "FLUX 3 Klein",
       "category": "Image",
@@ -646,6 +664,42 @@
       "notes": "The original model also has GGUF and standard Hugging Face variants."
     },
     {
+      "id": "cohere-transcribe-2-nano",
+      "name": "Cohere Transcribe 2 Nano",
+      "category": "Speech",
+      "task": "Multilingual speech recognition with clean or verbatim transcripts and word timestamps",
+      "parameters": "450M",
+      "listedSizeGb": 0.93,
+      "sourceRepo": "CohereLabs/cohere-transcribe-2.0-nano",
+      "macRepo": "mlx-community/cohere-transcribe-2.0-nano-6bit",
+      "macFormat": "MLX Audio 6-bit",
+      "macSizeGb": 0.47,
+      "macSizeNote": "About 0.47 GB repository storage",
+      "runtime": "MLX Audio; verify support in the installed release",
+      "fit64gb": "Comfortable; audio duration and batch size affect transient memory.",
+      "license": "Apache-2.0",
+      "status": "runtime-check",
+      "notes": "Cohere's 14-language ASR model supports automatic language selection and clean or verbatim output. MLX Audio support is recent, so check the runtime build before relying on it."
+    },
+    {
+      "id": "moss-transcribe-diarize",
+      "name": "MOSS-Transcribe-Diarize 0.9B",
+      "category": "Speech",
+      "task": "Long-form multilingual transcription, speaker diarization, and timestamps",
+      "parameters": "0.9B",
+      "listedSizeGb": 1.83,
+      "sourceRepo": "OpenMOSS-Team/MOSS-Transcribe-Diarize",
+      "macRepo": "vanch007/mlx-MOSS-Transcribe-Diarize-4bit",
+      "macFormat": "Community MLX 4-bit",
+      "macSizeGb": 0.98,
+      "macSizeNote": "About 0.98 GB repository storage",
+      "runtime": "Community MOSS-Transcribe-Diarize MLX runner",
+      "fit64gb": "Comfortable by weight size; long recordings and diarization output affect runtime memory.",
+      "license": "Apache-2.0",
+      "status": "runtime-check",
+      "notes": "The upstream model supports 50+ languages and acoustic-event awareness. The selected Apple build uses custom community runtime code; validate long-form and multi-speaker behavior."
+    },
+    {
       "id": "minimax-music-3",
       "name": "MiniMax Music 3",
       "category": "Music",
@@ -662,6 +716,24 @@
       "license": "MiniMax Music 3 Community License",
       "status": "candidate",
       "notes": "Check which audio decoder the conversion needs and review the terms for both the original model and the conversion."
+    },
+    {
+      "id": "moss-music-8b-thinking",
+      "name": "MOSS-Music 8B Thinking",
+      "category": "Music",
+      "task": "Music understanding, audio questions, lyrics, tempo, chords, and structure",
+      "parameters": "8B",
+      "listedSizeGb": 18.1,
+      "sourceRepo": "OpenMOSS-Team/MOSS-Music-8B-Thinking",
+      "macRepo": "mlx-community/MOSS-Music-8B-Thinking-8bit",
+      "macFormat": "Community MLX 8-bit",
+      "macSizeGb": 10.2,
+      "macSizeNote": "About 10.24 GB repository storage",
+      "runtime": "moss_music_mlx custom MLX backend",
+      "fit64gb": "Likely workable; audio length and analysis settings add runtime memory.",
+      "license": "Apache-2.0",
+      "status": "runtime-check",
+      "notes": "This is for music analysis, not music generation. The community MLX weights need a dedicated backend rather than a generic text or MLX Audio loader."
     },
     {
       "id": "magenta-realtime-3",
@@ -734,6 +806,24 @@
       "license": "Apache-2.0",
       "status": "candidate",
       "notes": "Download embeddinggemma-2-Q8_0.gguf and mmproj-Q8_0.gguf only; the repository contains several quantizations."
+    },
+    {
+      "id": "qwen3-reranker-0-6b",
+      "name": "Qwen3-Reranker 0.6B",
+      "category": "Embedding",
+      "task": "Text query-document relevance reranking for search and RAG",
+      "parameters": "0.6B",
+      "listedSizeGb": 1.21,
+      "sourceRepo": "Qwen/Qwen3-Reranker-0.6B",
+      "macRepo": "mlx-community/Qwen3-Reranker-0.6B-4bit",
+      "macFormat": "MLX 4-bit",
+      "macSizeGb": 0.35,
+      "macSizeNote": "About 0.35 GB repository storage",
+      "runtime": "MLX-LM scoring recipe; verify serving integration",
+      "fit64gb": "Comfortable.",
+      "license": "Apache-2.0",
+      "status": "runtime-check",
+      "notes": "A small cross-encoder reranker that scores retrieved text candidates; it complements EmbeddingGemma rather than replacing vector embeddings."
     },
     {
       "id": "dust-9b",
