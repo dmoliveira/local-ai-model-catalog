@@ -2,6 +2,13 @@
 
 Notable changes to the catalog and site are recorded here. Individual model licenses and revisions remain controlled by their upstream authors.
 
+## [0.4.0](releases/v0.4.0.md) - 2026-12-23
+
+- Added Apple Silicon language variants from OpenAI, Google, DeepSeek, Microsoft, NVIDIA, ByteDance, Cohere, IBM, Z.ai, Moonshot, AllenAI, and Tencent, with runtime caveats for custom architectures.
+- Added recent vision and image-generation choices from OpenBMB, Tencent, and OpenMOSS, including a compact multimodal model with retrieval and decision tasks.
+- Updated Muse Glimmer 1.5 to Meta's official GGUF repository and clarified that it needs a llama.cpp runtime rather than oMLX.
+- Kept download estimates separate from peak unified-memory needs and marked runtime-specific caveats.
+
 ## [0.3.0](releases/v0.3.0.md) - 2026-12-20
 
 - Replaced the vintage computer with a silver Mac mini in the landscape, logo, README and social preview.
