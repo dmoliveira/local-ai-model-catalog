@@ -1,7 +1,7 @@
 {
   "title": "Mac AI Model Atlas",
   "description": "Compare local AI models for Apple Silicon by task, runtime and download size relative to your Mac’s unified memory.",
-  "catalogVersion": "0.5.0",
+  "catalogVersion": "0.6.0",
   "lastReviewed": "2026-12-23",
   "targetHardware": "Apple Silicon M5 Pro with 64 GB unified memory",
   "hardware": {
@@ -698,6 +698,42 @@
       "license": "Apache-2.0",
       "status": "runtime-check",
       "notes": "The upstream model supports 50+ languages and acoustic-event awareness. The selected Apple build uses custom community runtime code; validate long-form and multi-speaker behavior."
+    },
+    {
+      "id": "whisper-large-v3-turbo",
+      "name": "Whisper large-v3-turbo",
+      "category": "Speech",
+      "task": "Multilingual speech recognition and speech-to-English translation",
+      "parameters": "809M",
+      "listedSizeGb": 1.62,
+      "sourceRepo": "openai/whisper-large-v3-turbo",
+      "macRepo": "mlx-community/whisper-large-v3-turbo",
+      "macFormat": "MLX FP16",
+      "macSizeGb": 1.61,
+      "macSizeNote": "About 1.61 GB repository storage",
+      "runtime": "mlx-whisper",
+      "fit64gb": "Comfortable; long audio and requested timestamps affect runtime memory.",
+      "license": "MIT",
+      "status": "candidate",
+      "notes": "A widely used multilingual ASR reference point for comparing specialized local speech models. The selected Apple build is an MLX conversion of OpenAI's MIT-licensed checkpoint."
+    },
+    {
+      "id": "parakeet-tdt-0-6b-v3",
+      "name": "Parakeet TDT 0.6B v3",
+      "category": "Speech",
+      "task": "Fast multilingual speech recognition with punctuation and word timestamps",
+      "parameters": "0.6B",
+      "listedSizeGb": 5.73,
+      "sourceRepo": "nvidia/parakeet-tdt-0.6b-v3",
+      "macRepo": "mlx-community/parakeet-tdt-0.6b-v3",
+      "macFormat": "MLX F32",
+      "macSizeGb": 2.51,
+      "macSizeNote": "About 2.51 GB repository storage",
+      "runtime": "parakeet-mlx or MLX Audio",
+      "fit64gb": "Comfortable; audio length and streaming chunk settings affect runtime memory.",
+      "license": "CC-BY-4.0",
+      "status": "candidate",
+      "notes": "NVIDIA's TDT v3 model supports 25 European languages with automatic language detection. The MLX build supports chunked transcription and streaming through the compatible Parakeet runtime."
     },
     {
       "id": "minimax-music-3",

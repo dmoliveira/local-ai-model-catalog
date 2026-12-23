@@ -2,6 +2,11 @@
 
 Notable changes to the catalog and site are recorded here. Individual model licenses and revisions remain controlled by their upstream authors.
 
+## [0.6.0](releases/v0.6.0.md) - 2026-12-23
+
+- Added Whisper large-v3-turbo and NVIDIA Parakeet TDT v3 as complementary multilingual speech-recognition baselines.
+- Recorded model-specific Apple runtime and license details.
+
 ## [0.5.0](releases/v0.5.0.md) - 2026-12-23
 
 - Added dedicated document parsing, speech recognition and diarization, music understanding, and retrieval reranking models.
