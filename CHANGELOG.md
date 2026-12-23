@@ -2,6 +2,11 @@
 
 Notable changes to the catalog and site are recorded here. Individual model licenses and revisions remain controlled by their upstream authors.
 
+## [0.7.0](releases/v0.7.0.md) - 2026-12-23
+
+- Added Qwen3-ASR for broad language and Chinese dialect coverage, plus Voxtral Realtime for low-latency streaming transcription.
+- Kept runtime notes explicit for audio streaming and live-input support.
+
 ## [0.6.0](releases/v0.6.0.md) - 2026-12-23
 
 - Added Whisper large-v3-turbo and NVIDIA Parakeet TDT v3 as complementary multilingual speech-recognition baselines.

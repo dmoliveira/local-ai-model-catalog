@@ -1,7 +1,7 @@
 {
   "title": "Mac AI Model Atlas",
   "description": "Compare local AI models for Apple Silicon by task, runtime and download size relative to your Mac’s unified memory.",
-  "catalogVersion": "0.6.0",
+  "catalogVersion": "0.7.0",
   "lastReviewed": "2026-12-23",
   "targetHardware": "Apple Silicon M5 Pro with 64 GB unified memory",
   "hardware": {
@@ -734,6 +734,42 @@
       "license": "CC-BY-4.0",
       "status": "candidate",
       "notes": "NVIDIA's TDT v3 model supports 25 European languages with automatic language detection. The MLX build supports chunked transcription and streaming through the compatible Parakeet runtime."
+    },
+    {
+      "id": "qwen3-asr-0-6b",
+      "name": "Qwen3-ASR 0.6B",
+      "category": "Speech",
+      "task": "Speech recognition with language identification, Chinese dialect coverage, and singing voice recognition",
+      "parameters": "0.6B",
+      "listedSizeGb": 1.88,
+      "sourceRepo": "Qwen/Qwen3-ASR-0.6B",
+      "macRepo": "mlx-community/Qwen3-ASR-0.6B-4bit",
+      "macFormat": "MLX Audio 4-bit",
+      "macSizeGb": 0.71,
+      "macSizeNote": "About 0.71 GB repository storage",
+      "runtime": "MLX Audio; verify long-audio and streaming settings",
+      "fit64gb": "Comfortable; audio duration and chunking affect runtime memory.",
+      "license": "Apache-2.0",
+      "status": "candidate",
+      "notes": "The Qwen3-ASR family covers 30 languages and 22 Chinese dialects, and supports speech and singing with background music. The selected 4-bit MLX conversion uses MLX Audio."
+    },
+    {
+      "id": "voxtral-mini-4b-realtime",
+      "name": "Voxtral Mini 4B Realtime",
+      "category": "Speech",
+      "task": "Low-latency streaming multilingual speech recognition",
+      "parameters": "4B",
+      "listedSizeGb": 17.7,
+      "sourceRepo": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "macRepo": "mlx-community/Voxtral-Mini-4B-Realtime-2602-4bit",
+      "macFormat": "MLX Audio 4-bit",
+      "macSizeGb": 3.15,
+      "macSizeNote": "About 3.15 GB repository storage",
+      "runtime": "MLX Audio with streaming transcription",
+      "fit64gb": "Comfortable by weight size; audio buffers and latency settings affect runtime memory.",
+      "license": "Apache-2.0",
+      "status": "runtime-check",
+      "notes": "Mistral's realtime model supports 13 languages and configurable transcription delay. Verify microphone/live-input integration in the chosen MLX Audio application."
     },
     {
       "id": "minimax-music-3",
